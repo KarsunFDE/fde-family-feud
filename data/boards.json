@@ -92,8 +92,8 @@
     },
     {
       "id": 8,
-      "category": "Technical — W1 LLM Essentials",
-      "question": "Name a way an LLM FAILS you in production. (W1 Thu/Fri failure modes)",
+      "category": "Technical — LLM Essentials",
+      "question": "Name a way an LLM FAILS you in production.",
       "answers": [
         { "text": "Hallucination (confident wrong answer — e.g. a fake FAR clause)", "points": 30, "rationale": "W1 Thu anchor; the '48 CFR 47.305-2' fake-citation thread runs into W2. The FDE parallel: never ship a guess.", "source": "W1 Thu pre-session / war-room", "trap": false },
         { "text": "Wrong / hallucinated tool call (calls the wrong function or bad args)", "points": 21, "rationale": "W3 agentic failure mode — tool calling goes off the rails.", "source": "W3 Tue tool calling", "trap": false },
@@ -105,8 +105,8 @@
     },
     {
       "id": 9,
-      "category": "Technical — W1 LLM Essentials",
-      "question": "Name a technique to make an LLM call PRODUCTION-SAFE. (W1 Fri toolkit)",
+      "category": "Technical — LLM Essentials",
+      "question": "Name a technique to make an LLM call PRODUCTION-SAFE.",
       "answers": [
         { "text": "Structured JSON output", "points": 26, "rationale": "W1 Fri. Force a typed shape so downstream code can trust it.", "source": "W1 Fri structured output", "trap": false },
         { "text": "Output validation gates (Pydantic schema on the response)", "points": 24, "rationale": "W1 Fri + debt Item 4 (no Pydantic on the 4 AI endpoints). Validate before you trust.", "source": "W1 Fri / W2 Item 4", "trap": false },
@@ -118,8 +118,8 @@
     },
     {
       "id": 10,
-      "category": "Technical — W2 RAG",
-      "question": "Name a DECISION you must make when designing a RAG system. (The W2 Mon six dimensions)",
+      "category": "Technical — RAG",
+      "question": "Name a DECISION you must make when designing a RAG system.",
       "answers": [
         { "text": "Chunking strategy (how you split the corpus)", "points": 24, "rationale": "W2 Mon ADR + Tue implementation. Parent-child, contextual compression, etc.", "source": "W2 Mon/Tue/Wed", "trap": false },
         { "text": "Embedding model choice (e.g. Bedrock Titan Embeddings v2)", "points": 22, "rationale": "W2 Mon required ADR; Tue real InvokeModel embedding generation.", "source": "W2 Tue embeddings", "trap": false },
@@ -131,20 +131,20 @@
     },
     {
       "id": 11,
-      "category": "Technical — W2 RAG",
-      "question": "The Contracting Officer asks: FAR vs DFARS timing conflict — name what your RAG system MUST get right. (W2 grounding)",
+      "category": "Technical — RAG",
+      "question": "The Contracting Officer asks: FAR vs DFARS timing conflict — name what your RAG system MUST get right.",
       "answers": [
         { "text": "Resolve clause precedence (DFARS supplements FAR — 48 CFR §201.104)", "points": 30, "rationale": "W2 Tue war-room: dual-source FAR vs DFARS precedence. The DFARS-precedence rule must be encoded somewhere.", "source": "W2 Tue war-room", "trap": false },
         { "text": "Retrieve from BOTH sources (don't miss the DFARS supplement)", "points": 24, "rationale": "Naive retrieval over FAR alone misses the supplement; the folder-walk bug dropped DFARS 215.3xx entirely.", "source": "W2 Tue/Wed", "trap": false },
         { "text": "Cite the exact clause + revision date", "points": 18, "rationale": "Citation grounding — auditable, reproducible answer for the CO.", "source": "W2 Thu", "trap": false },
-        { "text": "Escalate to the Contracting Officer when faithfulness is low (HITL #2)", "points": 16, "rationale": "W2 Thu HITL #2 — needs_human_review envelope; only the CO publishes to all vendors.", "source": "W2 Thu HITL #2", "trap": false },
+        { "text": "Escalate to the Contracting Officer when faithfulness is low", "points": 16, "rationale": "W2 Thu HITL #2 — needs_human_review envelope; only the CO publishes to all vendors.", "source": "W2 Thu HITL #2", "trap": false },
         { "text": "Filter by agency_id (no cross-tenant clause leak)", "points": 12, "rationale": "Item 10 — DLA must not see a draft clause from GSA-FAS. Baked into the index, not the query.", "source": "W2 Wed / Item 10", "trap": false }
       ]
     },
     {
       "id": 12,
-      "category": "Technical — W3 Agentic",
-      "question": "Name a MULTI-AGENT anti-pattern. (W3 Wed — don't reach for multi-agent when ReAct suffices)",
+      "category": "Technical — Agentic",
+      "question": "Name a MULTI-AGENT anti-pattern.",
       "answers": [
         { "text": "Multi-agent when a single ReAct agent would do (overengineering)", "points": 30, "rationale": "W3 Wed + FDE calibration. Single-agent before multi-agent — the FDE 'don't overengineer' trap in technical form.", "source": "W3 Tue/Wed", "trap": false },
         { "text": "No HITL gate between handoffs (e.g. consensus → SSA)", "points": 22, "rationale": "W3 Wed HITL #4. FAR 15.308 SSA decision authority cannot be delegated to an agent.", "source": "W3 Wed HITL #4", "trap": false },
@@ -155,8 +155,8 @@
     },
     {
       "id": 13,
-      "category": "Technical — W3 Agentic / HITL",
-      "question": "Name a reason to keep a HUMAN IN THE LOOP. (The 7-touchpoint thread)",
+      "category": "Technical — Agentic / HITL",
+      "question": "Name a reason to keep a HUMAN IN THE LOOP.",
       "answers": [
         { "text": "Legally/contractually the human can't delegate the decision (SSA, CO)", "points": 28, "rationale": "FAR 15.308 SSA + FAR 15.206 amendments — authority boundary. interrupt_before the irreversible node.", "source": "W3 Mon/Thu HITL #3+#5", "trap": false },
         { "text": "Low model confidence / faithfulness check failed", "points": 24, "rationale": "W2 Thu HITL #2 — below threshold → escalate, don't ship a guess.", "source": "W2 Thu HITL #2", "trap": false },
@@ -168,7 +168,7 @@
     {
       "id": 14,
       "category": "Brownfield Modernization",
-      "question": "Name a change you make migrating acquire-gov off its legacy stack. (W4 light brownfield)",
+      "question": "Name a change you make migrating acquire-gov off its legacy stack.",
       "answers": [
         { "text": "javax.* → jakarta.* namespace (Spring Boot 3.x mandate)", "points": 30, "rationale": "SB 3.x is the Jakarta EE 9+ generation; every javax import must become jakarta to compile.", "source": "spring-boot-2-7-to-3-x brief", "trap": false },
         { "text": "AWS SDK v1 → v2 (com.amazonaws.* → software.amazon.awssdk.*)", "points": 24, "rationale": "v1 hit end-of-support 31 Dec 2025; v2 is immutable builders + Response (not Result) types.", "source": "aws-sdk-v1-to-v2 brief", "trap": false },
