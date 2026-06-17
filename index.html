@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FDE Family Feud — Weeks 1–3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ===== TITLE SCREEN ===== -->
+    <section id="screen-title" class="screen active">
+      <div class="title-wrap">
+        <div class="logo-badge">
+          <span class="logo-line-1">FDE</span>
+          <span class="logo-line-2">FAMILY FEUD</span>
+        </div>
+        <p class="title-sub" id="title-sub">Forward Deployed Engineer mindset · Weeks 1–3 review</p>
+        <button class="btn btn-jumbo" id="btn-start">START GAME</button>
+        <p class="title-hint">Host runs this on the projector. Keep <code>HOST-GUIDE.md</code> open on your second screen.</p>
+      </div>
+    </section>
+
+    <!-- ===== MAIN BOARD SCREEN ===== -->
+    <section id="screen-board" class="screen">
+      <header class="topbar">
+        <button class="btn btn-ghost" id="btn-prev">‹ Prev</button>
+        <div class="board-meta">
+          <span class="board-counter" id="board-counter">Board 1 / 14</span>
+          <span class="board-cat" id="board-cat">FDE Mindset</span>
+        </div>
+        <button class="btn btn-ghost" id="btn-next">Next ›</button>
+      </header>
+
+      <h1 class="question" id="question">Question goes here</h1>
+
+      <div class="board" id="board"><!-- slots injected --></div>
+
+      <!-- Strikes for current guessing team -->
+      <div class="strike-row">
+        <span class="strike-label">STRIKES</span>
+        <span class="strike-dot" data-i="0">✕</span>
+        <span class="strike-dot" data-i="1">✕</span>
+        <span class="strike-dot" data-i="2">✕</span>
+      </div>
+
+      <!-- Scoreboards + pot -->
+      <div class="score-area">
+        <div class="team team-a" id="team-a">
+          <input class="team-name" id="name-a" value="TEAM A" maxlength="16" />
+          <div class="team-score" id="score-a">0</div>
+          <button class="btn btn-award" data-team="a">◀ Award Pot</button>
+        </div>
+
+        <div class="pot">
+          <div class="pot-label">ROUND POT</div>
+          <div class="pot-value" id="pot">0</div>
+        </div>
+
+        <div class="team team-b" id="team-b">
+          <input class="team-name" id="name-b" value="TEAM B" maxlength="16" />
+          <div class="team-score" id="score-b">0</div>
+          <button class="btn btn-award" data-team="b">Award Pot ▶</button>
+        </div>
+      </div>
+
+      <!-- Host controls -->
+      <div class="host-controls">
+        <button class="btn btn-strike" id="btn-strike">STRIKE ✕</button>
+        <button class="btn btn-ghost" id="btn-reset-strikes">Reset Strikes</button>
+        <button class="btn btn-ghost" id="btn-reveal-all">Reveal All</button>
+        <button class="btn btn-ghost" id="btn-toggle-sound">🔇 Sound: Off</button>
+        <button class="btn btn-ghost" id="btn-fastmoney">Fast Money →</button>
+      </div>
+      <p class="host-tip">Click a numbered slot to flip it. Wrong guess → STRIKE. 3 strikes lets the other team steal — then Award Pot to them.</p>
+    </section>
+
+    <!-- ===== FAST MONEY SCREEN ===== -->
+    <section id="screen-fastmoney" class="screen">
+      <header class="topbar">
+        <button class="btn btn-ghost" id="btn-fm-back">‹ Back to Board</button>
+        <div class="board-meta"><span class="board-cat">FAST MONEY · win at 200</span></div>
+        <div style="width:90px"></div>
+      </header>
+
+      <h1 class="question">FAST MONEY</h1>
+      <div class="fm-grid" id="fm-grid"><!-- rows injected --></div>
+
+      <div class="fm-total-row">
+        <div class="fm-total-label">TOTAL</div>
+        <div class="fm-total" id="fm-total">0</div>
+        <div class="fm-win" id="fm-win"></div>
+      </div>
+
+      <div class="host-controls">
+        <button class="btn btn-ghost" id="btn-fm-reset">Reset Fast Money</button>
+        <button class="btn btn-ghost" id="btn-fm-sound">🔇 Sound: Off</button>
+      </div>
+      <p class="host-tip">Click a row to reveal its top answer + points. Total updates live. 200+ = win.</p>
+    </section>
+
+  </div>
+
+  <!-- STRIKE overlay -->
+  <div id="strike-overlay" class="strike-overlay">
+    <div class="strike-x">✕</div>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>

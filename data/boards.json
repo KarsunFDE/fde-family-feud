@@ -1,0 +1,188 @@
+{
+  "title": "FDE Family Feud — Weeks 1–3",
+  "subtitle": "Forward Deployed Engineer mindset + W1–W3 technical review",
+  "boards": [
+    {
+      "id": 1,
+      "category": "FDE Mindset",
+      "question": "We surveyed 100 FDEs: name something a GREAT FDE does on their FIRST customer site visit.",
+      "answers": [
+        { "text": "Watch the customer do their real job (observe the workflow)", "points": 33, "rationale": "Brief Part 4 top-cited. 'Become a user before you become a builder.' Watching the actual job — not a demo — is the #1 first-90-days behavior.", "source": "brief Part 4 / S2", "trap": false },
+        { "text": "Find the daily papercut nobody complains about (the 45-min Excel ritual)", "points": 24, "rationale": "The pain the customer has stopped noticing is the highest-leverage fix. Heavily emphasized in S2.", "source": "brief Part 4 / S2", "trap": false },
+        { "text": "Listen for the problem BEHIND the request (XY problem)", "points": 18, "rationale": "Customers ask for Y when they need X. Surface the real need.", "source": "brief Part 3 / S2", "trap": false },
+        { "text": "Build a glossary / learn the domain language", "points": 11, "rationale": "Speak the customer's vocabulary — short-circuits the telephone game.", "source": "brief Part 4 / S2", "trap": false },
+        { "text": "Ship one small fix before leaving (build trust)", "points": 9, "rationale": "Early credibility is points you can spend later.", "source": "brief Part 3+4 / S2", "trap": false },
+        { "text": "Come in hot with strong opinions / start coding immediately", "points": 5, "rationale": "TRAP. 'Coming in hot with opinions' is a named anti-pattern (Part 5). Learn the first 30 days before adding value. Low/non-board answer — call it out.", "source": "brief Part 5 / S2", "trap": true }
+      ]
+    },
+    {
+      "id": 2,
+      "category": "FDE Mindset",
+      "question": "We surveyed 100 FDEs: name a TRAP or anti-pattern that gets forward-deployed engineers in trouble.",
+      "answers": [
+        { "text": "Solving the wrong problem (building Y, not X)", "points": 30, "rationale": "The most common and most expensive mistake in the brief. Build the answer to X.", "source": "brief Part 5 / S2", "trap": false },
+        { "text": "Overengineering (config engine when a SQL query was needed)", "points": 24, "rationale": "2 weeks on a fuzzy-match dedup engine when the customer just needed the answer by Friday.", "source": "brief Part 5 / S2", "trap": false },
+        { "text": "Building without seeing the real data (the Cassandra OOM story)", "points": 18, "rationale": "Empty date → epoch 1970 → 2.3M keyspaces → 14TB RAM to boot → OOM. Never saw the data the system would process.", "source": "brief Part 5 / S2", "trap": false },
+        { "text": "Overpromising ('done Monday' → delivered Wednesday)", "points": 12, "rationale": "Destroys trust. Underpromise and overdeliver instead.", "source": "brief Part 3+5 / S2", "trap": false },
+        { "text": "Retreating into code when a meeting gets tense", "points": 9, "rationale": "Hiding behind the laptop. Stay present.", "source": "brief Part 5 / S2", "trap": false },
+        { "text": "Throwing it over the wall / can't set boundaries", "points": 7, "rationale": "The old SI model the FDE corrects; and FDE work expands to fill all time — saying no is survival.", "source": "brief Part 5 / S2", "trap": false }
+      ]
+    },
+    {
+      "id": 3,
+      "category": "FDE Mindset",
+      "question": "Name one of the 6 TRAITS that separate a GREAT FDE from a good one.",
+      "answers": [
+        { "text": "Relentlessly curious about the customer's world (surfaces unarticulated problems)", "points": 28, "rationale": "Trait #1. Good FDEs solve the problem given; great ones surface the problem the customer gave up on.", "source": "brief Part 2 / S2", "trap": false },
+        { "text": "Owns outcomes, not the ticket (without authority)", "points": 23, "rationale": "An FDE owns customer OUTCOMES — the analyst's morning being 45 min shorter, not the merged PR.", "source": "brief Part 1+2 / S2", "trap": false },
+        { "text": "Calibrates engineering to the situation (no over/under-engineering)", "points": 18, "rationale": "Trait #2. Knows when to build a robust system vs. a script that just works.", "source": "brief Part 2 / S2", "trap": false },
+        { "text": "Communicates across audiences (CTO vs eng lead)", "points": 13, "rationale": "Trait #3. Same problem, different language. One page, no jargon.", "source": "brief Part 2 / S2", "trap": false },
+        { "text": "Stays calm when things break", "points": 10, "rationale": "Trait #4. The CEO-demo-crash: fixed in 4 min, CEO never knew. Calm is preparation, not personality.", "source": "brief Part 2 / S2", "trap": false },
+        { "text": "Knows when to push back — with an alternative, not a no", "points": 8, "rationale": "Trait #6. Understand the real need first, then offer the right solution.", "source": "brief Part 2 / S2", "trap": false }
+      ]
+    },
+    {
+      "id": 4,
+      "category": "FDE Mindset",
+      "question": "An FDE is MEASURED on ___ — name a KPI of forward-deployed success.",
+      "answers": [
+        { "text": "Time-to-value / time-to-deployment", "points": 28, "rationale": "Top KPI in S7. How fast the customer gets real value.", "source": "brief Part 4 / S7", "trap": false },
+        { "text": "Adoption & active usage (not shelfware)", "points": 25, "rationale": "Software that gets adopted is worth infinitely more than software on a shelf.", "source": "brief Part 3+4 / S2+S7", "trap": false },
+        { "text": "The customer OUTCOME actually achieved", "points": 20, "rationale": "Outcomes over outputs. The result the customer was trying to achieve.", "source": "brief Part 1 / S2", "trap": false },
+        { "text": "Renewal / expansion", "points": 12, "rationale": "Does the customer re-up and grow? The deployment flywheel.", "source": "brief Part 4 / S7", "trap": false },
+        { "text": "Product feedback fed back to product development", "points": 8, "rationale": "Field pain → better product. The flywheel's feedback loop.", "source": "brief Part 3+4 / S7", "trap": false },
+        { "text": "Lines of code shipped / number of PRs merged", "points": 7, "rationale": "TRAP. Pure-dev metric. Output, not outcome — an FDE is NOT primarily measured on this. Low-value board answer; call it out.", "source": "brief Part 1 (anti) / S2", "trap": true }
+      ]
+    },
+    {
+      "id": 5,
+      "category": "FDE Mindset",
+      "question": "What is the SINGLE MOST IMPORTANT question in an FDE's toolkit? (Name the family of questions an FDE asks.)",
+      "answers": [
+        { "text": "\"What are you trying to accomplish?\" (the X behind the Y)", "points": 40, "rationale": "Brief calls this THE single most important FDE question. Always the runaway #1.", "source": "brief Part 3 / S2", "trap": false },
+        { "text": "\"Can I watch you do this for real?\"", "points": 22, "rationale": "Become a user before a builder — observe the actual workflow.", "source": "brief Part 4 / S2", "trap": false },
+        { "text": "\"What happens today when this breaks / who gets the call?\"", "points": 16, "rationale": "Surfaces the real pain and the stakes (Mom Test territory — ask about their life, not your idea).", "source": "brief Part 3 / S2", "trap": false },
+        { "text": "\"What does success look like in 6 months?\" (the outcome)", "points": 13, "rationale": "Anchors on outcome, not feature.", "source": "brief Part 1 / S2", "trap": false },
+        { "text": "\"Does this discussion have to be a meeting, and do I have to be there?\"", "points": 9, "rationale": "FDE time-discipline (S1). Protect the field hours.", "source": "brief Part 8 / S1", "trap": false }
+      ]
+    },
+    {
+      "id": 6,
+      "category": "FDE Mindset",
+      "question": "Why does AI make the FDE model the DEFAULT now? Name a reason.",
+      "answers": [
+        { "text": "You can't throw an LLM over the wall — it needs ongoing tuning/eval/adjustment", "points": 34, "rationale": "AI makes deployment HARDER, not easier. LLM systems need prompt eng, eval, and continuous adjustment in the field.", "source": "brief Part 6 / S2+S9", "trap": false },
+        { "text": "The valuable engineer does what AI can't: sit with a customer, own the outcome", "points": 26, "rationale": "The durable skill is understanding the real problem and owning the result.", "source": "brief Part 6 / S2", "trap": false },
+        { "text": "AI labs (Anthropic, OpenAI, xAI) are all building FDE-style functions", "points": 18, "rationale": "Even without the name, the labs copy the Palantir FDE model to get AI→business.", "source": "brief Part 6 / S9", "trap": false },
+        { "text": "Adoption gap: models are powerful but enterprises can't operationalize alone", "points": 13, "rationale": "Someone has to bridge model capability to a working customer outcome.", "source": "brief Part 6 / S10", "trap": false },
+        { "text": "Federal/regulated deployment needs an owner to defend it (CIO/OIG)", "points": 9, "rationale": "Karsun thesis: AI into a brownfield, owned end-to-end, defended to a Contracting Officer.", "source": "brief Part 6 / S2", "trap": false }
+      ]
+    },
+    {
+      "id": 7,
+      "category": "FDE Mindset",
+      "question": "Name a way an FDE earns the RIGHT to push back on a customer.",
+      "answers": [
+        { "text": "Deliver consistently / be right (credibility = points you can spend)", "points": 32, "rationale": "You earn the right to disagree by being right and delivering. Push back carefully early.", "source": "brief Part 3 / S2", "trap": false },
+        { "text": "Understand the real need FIRST, then offer an alternative (not a no)", "points": 27, "rationale": "Pushing back isn't saying no — it's finding the right solution to the real need.", "source": "brief Part 2 / S2", "trap": false },
+        { "text": "Frame the why in their language (revenue, renewal, their own words)", "points": 19, "rationale": "Own outcomes without authority — get people to act by explaining why.", "source": "brief Part 2 / S2", "trap": false },
+        { "text": "Underpromise and overdeliver to build a trust bank", "points": 13, "rationale": "'Done Wednesday, finished Tuesday' beats the reverse.", "source": "brief Part 3 / S2", "trap": false },
+        { "text": "Show up in the room (short-circuit the telephone game)", "points": 9, "rationale": "Being present degrades the message less; you're credible in person.", "source": "brief Part 3 / S2", "trap": false }
+      ]
+    },
+    {
+      "id": 8,
+      "category": "Technical — W1 LLM Essentials",
+      "question": "Name a way an LLM FAILS you in production. (W1 Thu/Fri failure modes)",
+      "answers": [
+        { "text": "Hallucination (confident wrong answer — e.g. a fake FAR clause)", "points": 30, "rationale": "W1 Thu anchor; the '48 CFR 47.305-2' fake-citation thread runs into W2. The FDE parallel: never ship a guess.", "source": "W1 Thu pre-session / war-room", "trap": false },
+        { "text": "Wrong / hallucinated tool call (calls the wrong function or bad args)", "points": 21, "rationale": "W3 agentic failure mode — tool calling goes off the rails.", "source": "W3 Tue tool calling", "trap": false },
+        { "text": "Cost blowup (reached for the biggest model)", "points": 16, "rationale": "W1 Thu model-selection + cost structure. FDE: calibrate to the situation, don't reach for the biggest model.", "source": "W1 Thu cost structure", "trap": false },
+        { "text": "Context overflow / window exceeded", "points": 13, "rationale": "W1 Fri context engineering + compression patterns.", "source": "W1 Fri context engineering", "trap": false },
+        { "text": "Latency / slow streaming response", "points": 11, "rationale": "W1 Thu streaming responses; UX + SLA risk.", "source": "W1 Thu streaming", "trap": false },
+        { "text": "Prompt injection (untrusted input hijacks the prompt)", "points": 9, "rationale": "Injection-via-clause-text probes; formally OWASP LLM01 in W4 but surfaces W2 Fri.", "source": "W2 Fri / W4 OWASP LLM01", "trap": false }
+      ]
+    },
+    {
+      "id": 9,
+      "category": "Technical — W1 LLM Essentials",
+      "question": "Name a technique to make an LLM call PRODUCTION-SAFE. (W1 Fri toolkit)",
+      "answers": [
+        { "text": "Structured JSON output", "points": 26, "rationale": "W1 Fri. Force a typed shape so downstream code can trust it.", "source": "W1 Fri structured output", "trap": false },
+        { "text": "Output validation gates (Pydantic schema on the response)", "points": 24, "rationale": "W1 Fri + debt Item 4 (no Pydantic on the 4 AI endpoints). Validate before you trust.", "source": "W1 Fri / W2 Item 4", "trap": false },
+        { "text": "Retry logic with backoff", "points": 18, "rationale": "W1 Thu retry strategies — 'just enough' resilience, calibrated.", "source": "W1 Thu retry", "trap": false },
+        { "text": "Human In The Loop (HITL) escalation", "points": 16, "rationale": "W1 Fri HITL #1 — when confidence drops, escalate to a human, don't ship a guess.", "source": "W1 Fri HITL #1", "trap": false },
+        { "text": "Context engineering / compression (assemble just the right context)", "points": 9, "rationale": "W1 Fri dynamic context assembly + compression patterns.", "source": "W1 Fri context engineering", "trap": false },
+        { "text": "Prompt evaluations / lifecycle management", "points": 7, "rationale": "W1 Fri prompt evals — measure prompts as they evolve.", "source": "W1 Fri prompt evals", "trap": false }
+      ]
+    },
+    {
+      "id": 10,
+      "category": "Technical — W2 RAG",
+      "question": "Name a DECISION you must make when designing a RAG system. (The W2 Mon six dimensions)",
+      "answers": [
+        { "text": "Chunking strategy (how you split the corpus)", "points": 24, "rationale": "W2 Mon ADR + Tue implementation. Parent-child, contextual compression, etc.", "source": "W2 Mon/Tue/Wed", "trap": false },
+        { "text": "Embedding model choice (e.g. Bedrock Titan Embeddings v2)", "points": 22, "rationale": "W2 Mon required ADR; Tue real InvokeModel embedding generation.", "source": "W2 Tue embeddings", "trap": false },
+        { "text": "Vector store choice (MongoDB Atlas Vector Search)", "points": 18, "rationale": "W2 stack choice — collocated with the doc store. Pinecone was listed but unused (Item 7).", "source": "W2 Mon ADR / Item 7", "trap": false },
+        { "text": "Retrieval mode (dense vs sparse/BM25 vs hybrid + RRF)", "points": 16, "rationale": "W2 Tue: dense + BM25 + hybrid via $vectorSearch + $search with Reciprocal Rank Fusion.", "source": "W2 Tue retrieval", "trap": false },
+        { "text": "Citation grounding (link every quote to its source chunk)", "points": 12, "rationale": "W2 Thu — every clause-quote links to source chunk + clause-ID + last_revised. FDE: 'show the data.'", "source": "W2 Thu citation grounding", "trap": false },
+        { "text": "Evaluation pattern (faithfulness / recall / precision harness)", "points": 8, "rationale": "W2 Fri RAGAS-style eval; faithfulness regression blocks the PR.", "source": "W2 Fri eval", "trap": false }
+      ]
+    },
+    {
+      "id": 11,
+      "category": "Technical — W2 RAG",
+      "question": "The Contracting Officer asks: FAR vs DFARS timing conflict — name what your RAG system MUST get right. (W2 grounding)",
+      "answers": [
+        { "text": "Resolve clause precedence (DFARS supplements FAR — 48 CFR §201.104)", "points": 30, "rationale": "W2 Tue war-room: dual-source FAR vs DFARS precedence. The DFARS-precedence rule must be encoded somewhere.", "source": "W2 Tue war-room", "trap": false },
+        { "text": "Retrieve from BOTH sources (don't miss the DFARS supplement)", "points": 24, "rationale": "Naive retrieval over FAR alone misses the supplement; the folder-walk bug dropped DFARS 215.3xx entirely.", "source": "W2 Tue/Wed", "trap": false },
+        { "text": "Cite the exact clause + revision date", "points": 18, "rationale": "Citation grounding — auditable, reproducible answer for the CO.", "source": "W2 Thu", "trap": false },
+        { "text": "Escalate to the Contracting Officer when faithfulness is low (HITL #2)", "points": 16, "rationale": "W2 Thu HITL #2 — needs_human_review envelope; only the CO publishes to all vendors.", "source": "W2 Thu HITL #2", "trap": false },
+        { "text": "Filter by agency_id (no cross-tenant clause leak)", "points": 12, "rationale": "Item 10 — DLA must not see a draft clause from GSA-FAS. Baked into the index, not the query.", "source": "W2 Wed / Item 10", "trap": false }
+      ]
+    },
+    {
+      "id": 12,
+      "category": "Technical — W3 Agentic",
+      "question": "Name a MULTI-AGENT anti-pattern. (W3 Wed — don't reach for multi-agent when ReAct suffices)",
+      "answers": [
+        { "text": "Multi-agent when a single ReAct agent would do (overengineering)", "points": 30, "rationale": "W3 Wed + FDE calibration. Single-agent before multi-agent — the FDE 'don't overengineer' trap in technical form.", "source": "W3 Tue/Wed", "trap": false },
+        { "text": "No HITL gate between handoffs (e.g. consensus → SSA)", "points": 22, "rationale": "W3 Wed HITL #4. FAR 15.308 SSA decision authority cannot be delegated to an agent.", "source": "W3 Wed HITL #4", "trap": false },
+        { "text": "Unbounded fan-out / runaway agent loops (cost + latency blowup)", "points": 18, "rationale": "Parallel fan-out without limits; W3 Thu cost & latency management.", "source": "W3 Wed/Thu", "trap": false },
+        { "text": "Non-idempotent state-mutating tools (double-writes on retry)", "points": 18, "rationale": "W3 Tue: idempotency for state-mutating tools is mandatory once agents retry.", "source": "W3 Tue idempotency", "trap": false },
+        { "text": "Lost audit trail across handoffs (no correlation IDs)", "points": 12, "rationale": "Debt Item 6 — handoffs become cross-service write boundaries; correlation IDs go missing.", "source": "W3 Thu / Item 6", "trap": false }
+      ]
+    },
+    {
+      "id": 13,
+      "category": "Technical — W3 Agentic / HITL",
+      "question": "Name a reason to keep a HUMAN IN THE LOOP. (The 7-touchpoint thread)",
+      "answers": [
+        { "text": "Legally/contractually the human can't delegate the decision (SSA, CO)", "points": 28, "rationale": "FAR 15.308 SSA + FAR 15.206 amendments — authority boundary. interrupt_before the irreversible node.", "source": "W3 Mon/Thu HITL #3+#5", "trap": false },
+        { "text": "Low model confidence / faithfulness check failed", "points": 24, "rationale": "W2 Thu HITL #2 — below threshold → escalate, don't ship a guess.", "source": "W2 Thu HITL #2", "trap": false },
+        { "text": "Irreversible / high-blast-radius action (record_award, publish)", "points": 20, "rationale": "W3 Thu interrupt_before on record_award + ssa_review. Hard interrupt before the point of no return.", "source": "W3 Thu interrupt_before", "trap": false },
+        { "text": "Need an auditable, defensible record (OIG reproducibility)", "points": 16, "rationale": "Federal gate: the human approval is the audit trail you defend to the OIG.", "source": "W3 Thu HITL audit trail", "trap": false },
+        { "text": "It's a named authority boundary, not just a confidence check", "points": 12, "rationale": "HITL touchpoints = authority boundaries; soft vs hard interrupts (W3 Thu).", "source": "W3 Thu soft/hard interrupts", "trap": false }
+      ]
+    },
+    {
+      "id": 14,
+      "category": "Brownfield Modernization",
+      "question": "Name a change you make migrating acquire-gov off its legacy stack. (W4 light brownfield)",
+      "answers": [
+        { "text": "javax.* → jakarta.* namespace (Spring Boot 3.x mandate)", "points": 30, "rationale": "SB 3.x is the Jakarta EE 9+ generation; every javax import must become jakarta to compile.", "source": "spring-boot-2-7-to-3-x brief", "trap": false },
+        { "text": "AWS SDK v1 → v2 (com.amazonaws.* → software.amazon.awssdk.*)", "points": 24, "rationale": "v1 hit end-of-support 31 Dec 2025; v2 is immutable builders + Response (not Result) types.", "source": "aws-sdk-v1-to-v2 brief", "trap": false },
+        { "text": "Spring Boot 2.7.18 → 3.5.x (and Java 11 → 17/21)", "points": 20, "rationale": "2.7.18 OSS-unsupported since 2023; W4 target SB 3.5.x + Java 17 (J21 virtual threads on the table).", "source": "spring-boot brief", "trap": false },
+        { "text": "Run OpenRewrite recipe (UpgradeSpringBoot_3_5) — automate the mechanical churn", "points": 16, "rationale": "Calibrate effort: let the recipe do the mechanical migration, review the diff.", "source": "spring-boot brief / W4", "trap": false },
+        { "text": "WebSecurityConfigurerAdapter → SecurityFilterChain bean", "points": 10, "rationale": "Spring Security 6 (SB 3.x) removed the adapter; use the component-based bean pattern.", "source": "spring-boot brief", "trap": false }
+      ]
+    }
+  ],
+  "fastMoney": [
+    { "question": "In one phrase: what does an FDE OWN?", "top": "Customer outcomes (not outputs/tickets)", "points": 38, "source": "brief Part 1 / S2" },
+    { "question": "The single most important FDE question is...?", "top": "\"What are you trying to accomplish?\"", "points": 42, "source": "brief Part 3 / S2" },
+    { "question": "Software that sits on a shelf is worth ___ vs software that gets ___.", "top": "Nothing vs adopted (adoption is the enemy of shelfware)", "points": 33, "source": "brief Part 3 / S2" },
+    { "question": "When the LLM isn't sure, the FDE move is...?", "top": "Escalate to a human (HITL) — don't ship a guess", "points": 30, "source": "W2 Thu HITL #2" },
+    { "question": "Before you build, an FDE first becomes a ___.", "top": "User (become a user before a builder)", "points": 36, "source": "brief Part 3 / S2" }
+  ]
+}
